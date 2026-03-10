@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kamakshi Clinic | Premium Healthcare in Indore</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'medical-navy': '#1e3a8a',
+                        'medical-teal': '#14b8a6',
+                        'medical-teal-light': '#2dd4bf',
+                        'medical-white': '#ffffff',
+                        'medical-gray': '#f8fafc',
+                        'medical-text': '#334155',
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        display: ['Playfair Display', 'serif'],
+                    },
+                    boxShadow: {
+                        'medical': '0 4px 20px rgba(30, 58, 138, 0.1)',
+                        'hover': '0 8px 30px rgba(30, 58, 138, 0.15)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #334155;
+            overflow-x: hidden;
+        }
+
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Hero Background */
+        .hero-bg {
+            background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+            position: relative;
+        }
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="1" fill="%23ffffff" opacity="0.1"/></svg>');
+            background-size: 50px 50px;
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(30, 58, 138, 0.1);
+            box-shadow: 0 8px 32px rgba(30, 58, 138, 0.1);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(30, 58, 138, 0.15);
+            border-color: #14b8a6;
+        }
+
+        /* CTA Button */
+        .btn-primary {
+            background: linear-gradient(135deg, #1e3a8a, #14b8a6);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(30, 58, 138, 0.3);
+        }
+
+        /* Call Button */
+        .btn-call {
+            background: #14b8a6;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .btn-call:hover {
+            background: #0d9488;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(20, 184, 166, 0.3);
+        }
+
+        /* Form Input */
+        .form-input {
+            border: 1px solid #cbd5e1;
+            transition: all 0.3s ease;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #14b8a6;
+            box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1);
+        }
+
+        /* Contact Bar */
+        .contact-bar {
+            background: #1e3a8a;
+            color: white;
+        }
+
+        /* Smooth Fade In Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-in {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        /* Map Container */
+        .map-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            border: 2px solid #14b8a6;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #14b8a6;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1e3a8a;
+        }
+
+        /* Sticky Call Button */
+        .sticky-call-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body class="bg-medical-gray">
+
+    <!-- Contact Bar -->
+    <div class="contact-bar py-3">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-3 text-sm">
+                <div class="flex items-center gap-6">
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-map-marker-alt w-4 h-4"></i>
+                        <span>25, Sajan Nagar Main Rd, Kaushalyapuri, Indore, MP 452001</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-phone w-4 h-4"></i>
+                        <span>098935 49706</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <a href="#" class="hover:text-medical-teal-light transition-colors"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="hover:text-medical-teal-light transition-colors"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="hover:text-medical-teal-light transition-colors"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-medical-navy rounded-lg flex items-center justify-center">
+                        <i class="fas fa-heartbeat text-medical-teal text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-display font-bold text-medical-navy">Kamakshi <span class="text-medical-teal">Clinic</span></h1>
+                        <p class="text-xs text-medical-text">Premium Healthcare in Indore</p>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#home" class="text-medical-text hover:text-medical-navy transition-colors font-medium">Home</a>
+                    <a href="#services" class="text-medical-text hover:text-medical-navy transition-colors font-medium">Services</a>
+                    <a href="#about" class="text-medical-text hover:text-medical-navy transition-colors font-medium">About Dr.</a>
+                    <a href="#contact" class="text-medical-text hover:text-medical-navy transition-colors font-medium">Contact</a>
+                    <a href="tel:09893549706" class="btn-call px-6 py-2 rounded-lg font-medium">
+                        <i class="fas fa-phone mr-2"></i> Call Now
+                    </a>
+                </div>
+                <button class="md:hidden text-medical-navy">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg py-20 md:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="animate-fade-in">
+                    <div class="inline-block bg-medical-teal/20 text-white px-4 py-2 rounded-full text-sm font-medium mb-6">
+                        <i class="fas fa-star mr-2"></i> Trusted Healthcare in Indore
+                    </div>
+                    <h1 class="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
+                        Your Health, <br/>Our <span class="text-medical-teal">Priority</span>
+                    </h1>
+                    <p class="text-lg text-gray-300 mb-8 leading-relaxed">
+                        Experience world-class healthcare with our team of experienced doctors. Advanced medical facilities, compassionate care, and personalized treatment plans for you and your family.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#appointment" class="btn-primary px-8 py-4 rounded-lg font-semibold text-center">
+                            <i class="fas fa-calendar-check mr-2"></i> Book Appointment
+                        </a>
+                        <a href="tel:09893549706" class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-medical-navy transition-all text-center">
+                            <i class="fas fa-phone mr-2"></i> Call Now
+                        </a>
+                    </div>
+                    <div class="mt-12 flex items-center gap-8">
+                        <div>
+                            <p class="text-3xl font-bold text-white">15+</p>
+                            <p class="text-sm text-gray-400">Years Experience</p>
+                        </div>
+                        <div class="w-px h-12 bg-gray-600"></div>
+                        <div>
+                            <p class="text-3xl font-bold text-white">5000+</p>
+                            <p class="text-sm text-gray-400">Happy Patients</p>
+                        </div>
+                        <div class="w-px h-12 bg-gray-600"></div>
+                        <div>
+                            <p class="text-3xl font-bold text-white">24/7</p>
+                            <p class="text-sm text-gray-400">Emergency Support</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="animate-fade-in" style="animation-delay: 0.2s;">
+                    <div class="relative">
+                        <div class="absolute -inset-4 bg-medical-teal/20 rounded-2xl opacity-50"></div>
+                        <div class="relative bg-white rounded-2xl shadow-medical p-8">
+                            <div class="grid grid-cols-2 gap-6">
+                                <div class="text-center p-6 bg-medical-gray rounded-xl">
+                                    <i class="fas fa-user-md text-4xl text-medical-navy mb-3"></i>
+                                    <p class="font-semibold text-medical-navy">Expert Doctors</p>
+                                </div>
+                                <div class="text-center p-6 bg-medical-gray rounded-xl">
+                                    <i class="fas fa-procedures text-4xl text-medical-navy mb-3"></i>
+                                    <p class="font-semibold text-medical-navy">Modern Facilities</p>
+                                </div>
+                                <div class="text-center p-6 bg-medical-gray rounded-xl">
+                                    <i class="fas fa-ambulance text-4xl text-medical-navy mb-3"></i>
+                                    <p class="font-semibold text-medical-navy">Emergency Care</p>
+                                </div>
+                                <div class="text-center p-6 bg-medical-gray rounded-xl">
+                                    <i class="fas fa-smile text-4xl text-medical-navy mb-3"></i>
+                                    <p class="font-semibold text-medical-navy">Patient First</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-3xl md:text-4xl font-bold text-medical-navy mb-4">Our Services</h2>
+                <p class="text-lg text-medical-text max-w-2xl mx-auto">
+                    Comprehensive healthcare services designed for your well-being
+                </p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass-card p-8 rounded-2xl animate-fade-in">
+                    <div class="w-16 h-16 bg-medical-teal/10 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-stethoscope text-2xl text-medical-teal"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-medical-navy mb-4">General Checkup</h3>
+                    <p class="text-medical-text leading-relaxed">
+                        Complete health assessment including blood tests, vitals monitoring, and personalized health recommendations for all age groups.
+                    </p>
+                </div>
+                <div class="glass-card p-8 rounded-2xl animate-fade-in" style="animation-delay: 0.1s;">
+                    <div class="w-16 h-16 bg-medical-teal/10 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-user-injured text-2xl text-medical-teal"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-medical-navy mb-4">OPD Services</h3>
+                    <p class="text-medical-text leading-relaxed">
+                        Outpatient department with experienced specialists for consultation, diagnosis, and treatment of various health conditions.
+                    </p>
+                </div>
+                <div class="glass-card p-8 rounded-2xl animate-fade-in" style="animation-delay: 0.2s;">
+                    <div class="w-16 h-16 bg-medical-teal/10 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-notes
